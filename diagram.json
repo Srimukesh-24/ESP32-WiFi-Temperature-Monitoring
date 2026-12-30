@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "Mukesh Sri Mukesh",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": 16.2, "left": -179.6, "attrs": {} },
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -76.8,
+      "left": 168.04,
+      "attrs": { "builder": "esp-idf" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -47.7,
+      "left": -91.8,
+      "attrs": { "temperature": "-14.3", "humidity": "63" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "dht1:VCC", "red", [ "h-287.85", "v96" ] ],
+    [ "dht1:SDA", "esp:25", "green", [ "v19.2", "h230.5", "v-28.8" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht1:VCC", "bb1:9t.a", "", [ "$bb" ] ],
+    [ "dht1:SDA", "bb1:10t.a", "", [ "$bb" ] ],
+    [ "dht1:NC", "bb1:11t.a", "", [ "$bb" ] ],
+    [ "dht1:GND", "bb1:12t.a", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}
